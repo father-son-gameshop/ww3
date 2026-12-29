@@ -1,5 +1,7 @@
 # WWIII: Pacific Front
 
+**▶ [Play now](https://father-son-gameshop.github.io/ww3/)**
+
 *A game from [Father & Son Game Shop](https://github.com/father-son-gameshop).*
 
 A single-player, top-down war strategy game in the browser. You command the United States (blue, west) against an AI
