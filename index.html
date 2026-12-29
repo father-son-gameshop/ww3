@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>WWIII: Pacific Front</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#0b1015;color:#dfe8f0;font:13px/1.35 -apple-system,Segoe UI,Helvetica,sans-serif;user-select:none}
+canvas#c{position:fixed;inset:0;cursor:crosshair}
+.box{background:rgba(12,18,26,.86);border:1px solid #2b3a4a;border-radius:6px}
+#top{position:fixed;top:8px;left:8px;padding:6px 12px;display:flex;gap:18px;align-items:center}
+#top b{color:#fff}#money{color:#7dff9a;font-size:16px}
+#panel{position:fixed;top:8px;right:8px;bottom:8px;width:262px;padding:8px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+#acts{display:flex;flex-direction:column;gap:4px}#acts .big{background:#7a2a22;border-color:#ff6a5a;font-weight:700;padding:8px}#acts .big:hover{background:#9a3a30}
+#acts .row{display:flex;gap:4px}#acts .row button{flex:1;font-size:11px;padding:4px 2px}#acts small{display:block;color:#7dff9a}
+#who{font-weight:700}#who .b{color:#4aa3ff}#who .r{color:#ff5a4a}
+#tabs{display:flex;gap:4px}#tabs button{flex:1}
+button{background:#1c2a3a;color:#dfe8f0;border:1px solid #34495e;border-radius:4px;padding:5px 6px;cursor:pointer;font:inherit}
+button:hover{background:#274058}button.on{background:#2f5f8f;border-color:#6fb1ff}
+#fac{font-size:12px;color:#9fb3c6;min-height:34px}
+#list{overflow-y:auto;display:flex;flex-direction:column;gap:4px;flex:1}
+.ub{text-align:left;position:relative}.ub small{display:block;color:#8ea3b6}.ub .c{float:right;color:#7dff9a}
+.ub.no{opacity:.4}.ub .q{position:absolute;right:6px;bottom:4px;background:#d9a400;color:#000;border-radius:8px;padding:0 6px;font-size:11px}
+#help{font-size:11px;color:#8ea3b6;border-top:1px solid #2b3a4a;padding-top:6px}
+#bl{position:fixed;left:8px;bottom:8px;display:flex;gap:8px;align-items:flex-end}
+#mm{display:block;cursor:pointer;border:1px solid #2b3a4a;border-radius:4px}
+#info{padding:6px 10px;max-width:330px;min-width:160px;font-size:12px}
+#toasts{position:fixed;left:50%;top:56px;transform:translateX(-50%);display:flex;flex-direction:column;gap:4px;align-items:center;pointer-events:none}
+.t{padding:4px 12px;border-radius:4px;background:rgba(12,18,26,.9);border:1px solid #2b3a4a}.t.warn{border-color:#ff5a4a;color:#ffb1a8}.t.info{border-color:#4aa3ff}
+#ov{position:fixed;inset:0;background:rgba(5,8,12,.88);display:flex;align-items:center;justify-content:center;z-index:9}
+#ov .m{max-width:520px;padding:26px 32px;text-align:center}
+#ov h1{margin:0 0 4px;font-size:30px;letter-spacing:1px}#ov p{color:#9fb3c6}
+#ov button{font-size:15px;padding:8px 18px;margin:4px}
+#ov .r{font-size:34px;font-weight:700;margin:8px 0}
+#paused{position:fixed;top:60px;left:50%;transform:translateX(-50%);font-size:22px;letter-spacing:4px;color:#ffd24a;display:none}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="top" class="box"><span id="who">You: <span class="b">● BLUE USA</span> vs <span class="r">● RED China</span></span><span>💵 <b id="money">0</b> <small id="inc"></small></span><span>⏱ <b id="clock">0:00</b></span><span>🛢 <b id="der">0</b></span><span>🪖 <b id="cnt">0</b></span><span id="spd"></span></div>
+<div id="paused">PAUSED</div>
+<div id="panel" class="box"><div id="acts"><button id="bAtk" class="big">⚔ ATTACK — send army at enemy HQ</button><button id="bMsl">🚀 Fire all missiles at HQ</button><div class="row"><button id="bDrive">🎮 Drive unit (F)</button><button id="bRally">🚩 Rally (R)</button></div>
+<div class="row"><button id="bSel">Select army (E)</button><button id="bMap">🗺 Map (M)</button><button id="bFog">Fog: off (V)</button></div>
+<div class="row"><button data-p="airstrike">💥 Air strike (Z)<small></small></button><button data-p="emp">⚡ EMP (X)<small></small></button><button data-p="barrage">🔥 Barrage (C)<small></small></button></div></div><div id="tabs"></div><div id="fac"></div><div id="list"></div>
+<div id="help"><b>Left-drag</b> select · <b>Right-click</b> go there and fight on the way (<b>Shift</b>+right-click: just run, no stopping) or attack that target<br><b>F</b> / double-click: drive one unit (WASD + mouse) · <b>R</b> rally point<br><b>A</b>+click attack-move · <b>S</b> stop · <b>E</b> select army<br><b>Arrows</b> pan · <b>Wheel</b> zoom · <b>1-4</b> tabs · <b>Shift</b>+click buys 5<br><b>Space</b> pause · <b>+/-</b> speed (to 8x) · <b>M</b> whole map · <b>V</b> fog<br><b>Z/X/C</b> then click: air strike / EMP / barrage · Stand next to a 🛢 to capture it</div></div>
+<div id="bl"><canvas id="mm" width="280" height="158"></canvas><div id="info" class="box"></div></div>
+<div id="toasts"></div>
+<div id="ov"><div class="m box"><h1>WWIII: PACIFIC FRONT</h1><p>You command the United States (blue, west). Build land, air, sea and missile forces, cross the bridge and destroy China's Headquarters before they destroy yours.</p>
+<p>Choose difficulty:</p><div><button data-d="0.8">Easy</button><button data-d="1">Normal</button><button data-d="1.4">Hard</button></div><p>or just look:</p><div><button data-d="1" data-spec="1">👁 Watch AI vs AI</button></div></div></div>
+<script src="data.js"></script><script src="sim.js"></script><script src="main.js"></script>
+</body></html>
